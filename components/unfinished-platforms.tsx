@@ -4,25 +4,25 @@ import Image from "next/image"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, Brain, Shield, Zap, Globe, MapPin, Wrench, Search, Clock, BarChart3 } from "lucide-react"
+import { ExternalLink, Brain, Shield, Zap, Globe, Wrench, Search, Clock, BarChart3 } from "lucide-react"
 
 const platforms = [
   {
     title: "Land Surveyor Portfolio",
     image: "/images/cards/land-surveyor-portfolio.jpg",
     description:
-      "Professional portfolio platform for land surveyors with AI-powered document redaction and secure viewing",
-    url: "https://land-surveyor-portfolio.vercel.app/",
+      "Portfolio platform where land surveyors upload plats and survey work and share it as view-only documents",
+    url: "https://portfolio.surveymanagerapp.com/",
     icon: <Wrench className="h-6 w-6" />,
-    skills: ["AI Document Processing", "Security Implementation", "SaaS Architecture", "Payment Integration"],
+    skills: ["Document Management", "Security Implementation", "SaaS Architecture", "Payment Integration"],
     highlights: [
-      "Automatic sensitive information redaction",
-      "Screenshot protection & secure viewing",
+      "Automatic redaction (coming soon)",
+      "View-only documents: no downloads or printing",
       "Tiered pricing with Stripe integration",
       "Custom branding & analytics dashboard",
     ],
     techShowcase:
-      "Demonstrates expertise in AI/ML integration, security-first development, and building scalable SaaS platforms with complex user management systems.",
+      "Demonstrates expertise in security-first development, and building scalable SaaS platforms with complex user management systems.",
   },
   {
     title: "RedactAI",
@@ -76,22 +76,6 @@ const platforms = [
       "Shows ability to build community-driven platforms, integrate multimedia content, and create systems that connect entrepreneurs with resources and opportunities.",
   },
   {
-    title: "GeoStudio",
-    image: "/images/cards/geostudio.jpg",
-    description: "Transform geographic stories into cinematic map experiences with AI-powered narration and animation",
-    url: "https://geo-studio.vercel.app/",
-    icon: <MapPin className="h-6 w-6" />,
-    skills: ["Geospatial Processing", "Video Generation", "AI Narration", "Animation Systems"],
-    highlights: [
-      "AI-powered location detection from text",
-      "Cinematic map animation generation",
-      "Premium AI voice synthesis",
-      "4K video export capabilities",
-    ],
-    techShowcase:
-      "Demonstrates expertise in geospatial technologies, video processing, AI integration for content creation, and building creative tools for storytellers.",
-  },
-  {
     title: "AI Presentation Studio",
     image: "/images/cards/ai-presentation-studio.jpg",
     description:
@@ -107,23 +91,6 @@ const platforms = [
     ],
     techShowcase:
       "Demonstrates expertise in orchestrating multiple AI models, building complex creative workflows, and integrating diverse technologies (LLMs, image generation, video processing, TTS) into a cohesive user experience.",
-  },
-  {
-    title: "Prep Course AI",
-    image: "/images/cards/prep-course-ai.jpg",
-    description:
-      "AI-powered platform that generates comprehensive study plans from public educational content for licensing exams and certifications",
-    url: "https://prep-course-ai.vercel.app/",
-    icon: <Brain className="h-6 w-6" />,
-    skills: ["Educational AI", "Content Generation", "Learning Analytics", "Community Features"],
-    highlights: [
-      "AI-generated personalized learning paths",
-      "Interactive quizzes and progress tracking",
-      "Multi-subject exam preparation support",
-      "Community study groups integration",
-    ],
-    techShowcase:
-      "Demonstrates expertise in EdTech innovation, AI-powered content generation, learning management systems, and building scalable educational platforms that adapt to individual learning needs.",
   },
   {
   title: "AYC - AI Startup Scout",
@@ -175,23 +142,6 @@ const platforms = [
   ],
   techShowcase:
     "Demonstrates expertise in building government-grade research platforms, complex geospatial data visualization, and AI-powered analytical tools for policy and governance insights.",
-},
-{
-  title: "PaywallOS",
-  image: "/images/cards/paywallos.jpg",
-  description:
-    "Protect your features. Grow your revenue. Unlock your app's revenue potential with intelligent paywall management and monetization tools",
-  url: "https://pay-wall-os.vercel.app/",
-  icon: <Shield className="h-6 w-6" />,
-  skills: ["Payment Systems", "Feature Gating", "Revenue Analytics", "Subscription Management"],
-  highlights: [
-    "Intelligent feature access control",
-    "Multi-tier subscription management",
-    "Revenue optimization analytics",
-    "Easy integration with existing apps",
-  ],
-  techShowcase:
-    "Showcases expertise in building monetization platforms, payment system integration, subscription lifecycle management, and creating developer-friendly tools for SaaS revenue growth.",
 },
 ]
 

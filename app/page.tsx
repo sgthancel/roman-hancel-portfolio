@@ -13,6 +13,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Github, Linkedin, Twitter, Facebook, Instagram, Mail } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { ProductCard } from "@/components/product-card"
+import { completedLaunches, formatLaunchDate, productGroups } from "@/lib/products"
 import UnfinishedPlatforms from "../components/unfinished-platforms"
 
 export default function Home() {
@@ -29,7 +31,10 @@ export default function Home() {
               Strategy
             </Link>
             <Link href="#projects" className="text-sm font-medium hover:text-primary">
-              Projects
+              Products
+            </Link>
+            <Link href="#launches" className="text-sm font-medium hover:text-primary">
+              Launches
             </Link>
             <Link href="#donate" className="text-sm font-medium hover:text-primary">
               Support
@@ -50,14 +55,15 @@ export default function Home() {
         <div className="flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1 space-y-4 text-center md:text-left">
             <h1 className="text-5xl md:text-7xl font-handwriting tracking-tight">
-              Building Tools to Modernize <span className="text-primary">Surveying & GIS</span>
+              Independent Software, from <span className="text-primary">Surveying to AI</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-[700px]">
-              Professional applications that help surveyors track experience, manage data, and streamline workflows.
+              I'm Roman Hancel, a land surveyor and self-taught developer. I build software for surveyors, developers,
+              learners, and everyday life.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center md:justify-start">
               <Button asChild size="lg">
-                <Link href="#projects">View My Projects</Link>
+                <Link href="#projects">View My Products</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link href="#contact">Get In Touch</Link>
@@ -73,399 +79,56 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="container py-24 space-y-8">
+      <section id="projects" className="container py-24 space-y-16">
         <div className="flex flex-col items-center text-center space-y-4">
-          <h2 className="text-4xl md:text-5xl font-handwriting tracking-tight">Featured Projects</h2>
+          <h2 className="text-4xl md:text-5xl font-handwriting tracking-tight">Products</h2>
           <p className="text-muted-foreground max-w-[700px]">
-            Professional applications built to support the surveying industry
+            Independent products, each with its own purpose and home, all designed and built by me
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-          {/* Existing Cards */}
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">SurveyPath</CardTitle>
-              <CardDescription>surveypath.net</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/surveypath.jpg"
-                alt="SurveyPath"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Licensure experience tracker for Surveyors-In-Training. Built to support professional growth and fight
-                back against toxic gatekeeping.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://surveypath.net" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
+        {productGroups.map((group) => (
+          <div key={group.title} className="space-y-6">
+            <div className="space-y-1">
+              <h3 className="text-3xl font-handwriting">{group.title}</h3>
+              <p className="text-muted-foreground">{group.description}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {group.products.map((product) => (
+                <ProductCard key={product.name} product={product} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
 
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Survey Manager Website</CardTitle>
-              <CardDescription>surveymanagerapp.com</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/survey-manager-web.jpg"
-                alt="Survey Manager Website"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Modern web platform for managing survey data, clients, maps, and exports. Includes the SurveyBot AI
-                chatbot, custom AI services, and website templates for surveying professionals.
-              </p>
-            </CardContent>
-            <CardFooter className="flex flex-col gap-2">
-              <Button asChild className="w-full">
-                <a href="https://surveymanagerapp.com" target="_blank" rel="noopener noreferrer">
-                  Visit Site
+      {/* Product Hunt Launches Section */}
+      <section id="launches" className="bg-muted py-24">
+        <div className="container max-w-3xl space-y-8">
+          <div className="flex flex-col items-center text-center space-y-4">
+            <h2 className="text-4xl md:text-5xl font-handwriting tracking-tight">Product Hunt Launches</h2>
+            <p className="text-muted-foreground max-w-[700px]">Completed launches, newest first</p>
+          </div>
+          <ul className="divide-y border-y">
+            {completedLaunches.map((launch) => (
+              <li key={launch.url}>
+                <a
+                  href={launch.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <time dateTime={launch.date} className="w-28 shrink-0 text-sm text-muted-foreground">
+                    {formatLaunchDate(launch.date)}
+                  </time>
+                  <span>
+                    <span className="font-medium group-hover:underline">{launch.product}</span>
+                    <span className="block text-sm text-muted-foreground">{launch.tagline}</span>
+                  </span>
                 </a>
-              </Button>
-              <div className="grid grid-cols-2 gap-2 w-full">
-                <Button asChild variant="outline" className="w-full">
-                  <a href="https://surveymanagerapp.com/services/ai" target="_blank" rel="noopener noreferrer">
-                    SurveyBot &amp; AI
-                  </a>
-                </Button>
-                <Button asChild variant="outline" className="w-full">
-                  <a href="https://surveymanagerapp.com/website_templates" target="_blank" rel="noopener noreferrer">
-                    Templates
-                  </a>
-                </Button>
-              </div>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Survey Manager App</CardTitle>
-              <CardDescription>app.surveymanagerapp.com</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/survey-manager-app.jpg"
-                alt="Survey Manager App"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Offline-ready version of the Survey Manager designed for field use and data reliability. Perfect for
-                remote locations.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://app.surveymanagerapp.com" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          {/* New Cards */}
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Elevatr</CardTitle>
-              <CardDescription>elevatr.dev</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/elevatr.jpg"
-                alt="Elevatr"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                A platform for tracking professional experience, documenting work, and preparing for licensure.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://elevatr.dev" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Vibe Marketing Studio</CardTitle>
-              <CardDescription>vibemarketingstudio.com</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/vibemarketingstudio.jpg"
-                alt="Vibe Marketing Studio"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Powerful marketing automation platform with AI-powered automated social media marketing, including auto-posting, content generation, and analytics.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://vibemarketingstudio.com" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">AI Tracker</CardTitle>
-              <CardDescription>aitracker.dev</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/aitracker.jpg"
-                alt="AI Tracker"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Discover the latest AI platforms, tools, and market trends, providing a comprehensive guide to the AI ecosystem.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://www.aitracker.dev" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Folder Copilot</CardTitle>
-              <CardDescription>AI-Powered File Management</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/foldercopilot.jpg"
-                alt="Folder Copilot"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                AI-powered file organization tool for students, developers, and professionals. Automatically generates
-                course folders from syllabi, creates project scaffolds with boilerplate code, and builds customized
-                organizational systems.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://foldercopilot.com" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">CareVoice AI</CardTitle>
-              <CardDescription>Healthcare Communication Platform</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/carevoiceai.jpg"
-                alt="CareVoice AI"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Healthcare patient protection platform featuring a 24/7 AI emergency hotline for symptom triage and
-                automated care report generation. Protects vulnerable patients through documentation and legal-grade medical
-                records.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://carevoiceai.org" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">OpenVerb</CardTitle>
-              <CardDescription>openverb.org</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/openverb.jpg"
-                alt="OpenVerb"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                The open standard for AI actions. A unified framework for building and integrating AI-powered actions across platforms.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://www.openverb.org/" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Topics</CardTitle>
-              <CardDescription>topics-beta.vercel.app</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/topics.jpg"
-                alt="Topics"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                AI-assisted music about real life. Create, share, and discover music that tells authentic stories powered by AI collaboration.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://topics-beta.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="border-2 border-primary card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Roman Hancel Digital Twin</CardTitle>
-              <CardDescription>AI-Powered Digital Assistant</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/digital-twin.jpg"
-                alt="Roman Hancel Digital Twin"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Chat with my AI digital twin! Ask questions about my work, get advice on surveying and development, or discuss project ideas 24/7.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://www.vibeflyers.com/twin/6snlg3gjb1prbk4w9yd40q" target="_blank" rel="noopener noreferrer">
-                  Chat with Digital Twin
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">GroceryAI</CardTitle>
-              <CardDescription>grocery.openverb.org</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/groceryai.jpg"
-                alt="GroceryAI"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Your intelligent grocery assistant. AI-powered pantry tracking, expiration alerts, and instant grocery ordering.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://grocery.openverb.org/" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">OpenBlog</CardTitle>
-              <CardDescription>openblog.openverb.org</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/openblog.jpg"
-                alt="OpenBlog"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                Blogs were never meant to be silent. OpenBlog restores the web's missing connective tissue by turning blogs into visible, navigable, and connected streams of thought.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://openblog.openverb.org/" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card className="card-highlight">
-            <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">OpenMusicAtlas</CardTitle>
-              <CardDescription>openmusicatlas.org</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image
-                src="/images/cards/openmusicatlas.jpg"
-                alt="OpenMusicAtlas"
-                width={350}
-                height={200}
-                className="rounded-md mb-4 object-cover w-full"
-              />
-              <p className="text-sm text-muted-foreground">
-                The world, mapped in music. An atlas where places are the subject of the music: one original song for each of 203 places, each heard in its own musical tradition.
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <a href="https://openmusicatlas.org/" target="_blank" rel="noopener noreferrer">
-                  Visit Site
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -522,13 +185,13 @@ export default function Home() {
                 className="rounded-md mb-4 object-cover w-full"
               />
               <p className="text-sm text-muted-foreground">
-                My debut album featuring AI-assisted music about real life. Available on YouTube and Topics.
+                My debut album featuring AI-assisted music about real life. Available on YouTube and Topics Archive.
               </p>
             </CardContent>
             <CardFooter className="flex flex-col gap-2">
               <Button asChild className="w-full">
-                <a href="https://topics-beta.vercel.app/albums/the-smear-campaign" target="_blank" rel="noopener noreferrer">
-                  Listen on Topics
+                <a href="https://topicsarchive.openverb.org/albums/the-smear-campaign" target="_blank" rel="noopener noreferrer">
+                  Listen on Topics Archive
                 </a>
               </Button>
               <Button asChild variant="outline" className="w-full">

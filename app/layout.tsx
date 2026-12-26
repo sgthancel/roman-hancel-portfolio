@@ -8,9 +8,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" })
 
 export const metadata = {
-  title: "Roman Hancel | Surveying & GIS Tools",
+  metadataBase: new URL("https://www.romanhancel.com"),
+  title: "Roman Hancel | Independent Software Products",
   description:
-    "Portfolio of professional surveying and GIS tools including SurveyPath, Survey Manager Web, and Survey Manager App.",
+    "Independent software by Roman Hancel, land surveyor and developer: Survey Manager, Elevatr, OpenVerb, FolderCopilot, Topics Archive, Open Music Atlas and more.",
   generator: 'v0.dev',
   icons: {
     icon: [
