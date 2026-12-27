@@ -10,13 +10,17 @@ export function middleware(request: NextRequest) {
       // Redirect to login if no session cookie exists
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('from', request.nextUrl.pathname);
-      return NextResponse.redirect(loginUrl);
+      const response = NextResponse.redirect(loginUrl);
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return response;
     }
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return response;
 }
 
 export const config = {
-  matcher: ['/strategy/:path*'],
+  matcher: ['/strategy/:path*', '/login/:path*'],
 };

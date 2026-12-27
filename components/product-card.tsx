@@ -1,16 +1,19 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card"
 import { ProductHuntStatus } from "@/components/product-hunt-status"
 import type { Product } from "@/lib/products"
+import { getProductCaseStudy } from "@/lib/case-studies"
 
 const chipClass = "rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground"
 
 export function ProductCard({ product }: { product: Product }) {
+  const study = getProductCaseStudy(product.name)
   return (
-    <Card className="card-highlight flex flex-col">
+    <article className="card-highlight flex flex-col rounded-lg border bg-card text-card-foreground shadow-sm">
       <CardHeader>
-        <CardTitle className="font-handwriting text-2xl">{product.name}</CardTitle>
+        <h4 className="font-handwriting text-2xl font-semibold">{study ? <Link href={`/projects/${study.slug}`} className="hover:text-primary hover:underline">{product.name}</Link> : product.name}</h4>
         <CardDescription>{product.domain}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col">
@@ -19,6 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
           alt=""
           width={350}
           height={200}
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
           className="rounded-md mb-4 object-cover w-full aspect-video"
         />
         <p className="mb-2 font-medium leading-snug">{product.tagline}</p>
@@ -47,7 +51,8 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </CardContent>
       <CardFooter className="flex flex-col gap-2">
-        <Button asChild className="w-full">
+        {study && <Button asChild className="w-full"><Link href={`/projects/${study.slug}`}>Read case study</Link></Button>}
+        <Button asChild variant={study ? "outline" : "default"} className="w-full">
           <a href={product.url} target="_blank" rel="noopener noreferrer">
             {product.cta ?? "Visit Site"}
           </a>
@@ -64,6 +69,6 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         )}
       </CardFooter>
-    </Card>
+    </article>
   )
 }

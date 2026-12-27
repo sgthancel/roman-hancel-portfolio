@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { privateMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { FileText, LogOut, LayoutDashboard, Menu, Shield } from 'lucide-react'
 import { cookies } from 'next/headers'
@@ -17,6 +18,8 @@ const navItems = Object.entries(strategyContent).map(([slug, data]) => ({
   title: data.title,
   href: `/strategy/${slug}`,
 }))
+
+export const metadata = privateMetadata
 
 export default async function StrategyLayout({ children }: { children: ReactNode }) {
   const cookieStore = await cookies()

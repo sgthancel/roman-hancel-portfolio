@@ -1,7 +1,6 @@
-"use client"
-
 import Image from "next/image"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import Link from "next/link"
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Brain, Shield, Zap, Globe, Wrench, Search, Clock, BarChart3 } from "lucide-react"
@@ -163,7 +162,7 @@ export default function UnfinishedPlatforms() {
             key={index}
             className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg bg-gradient-to-br from-background to-muted/20 overflow-hidden"
           >
-            <Image src={platform.image} alt={platform.title} width={350} height={200} className="w-full h-[200px] object-cover" />
+            <Image src={platform.image} alt={platform.title} width={350} height={200} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" className="w-full h-[200px] object-cover" />
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
@@ -173,16 +172,17 @@ export default function UnfinishedPlatforms() {
                   variant="ghost"
                   size="sm"
                   asChild
-                  className="opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                 >
                   <a href={platform.url} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="h-4 w-4" />
+                    <span className="sr-only">Visit {platform.title}</span>
                   </a>
                 </Button>
               </div>
-              <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+              <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                 {platform.title}
-              </CardTitle>
+              </h3>
               <CardDescription className="text-muted-foreground leading-relaxed">
                 {platform.description}
               </CardDescription>
@@ -247,17 +247,17 @@ export default function UnfinishedPlatforms() {
           <Button
             size="lg"
             className="bg-primary hover:bg-primary/90 text-white"
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            asChild
           >
-            Start a Project
+            <Link href="/contact">Start a Project</Link>
           </Button>
           <Button
             size="lg"
             variant="outline"
             className="border-primary/20 text-primary hover:bg-primary/10 bg-transparent"
-            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+            asChild
           >
-            View Completed Platforms
+            <Link href="/projects">View Completed Platforms</Link>
           </Button>
         </div>
       </div>

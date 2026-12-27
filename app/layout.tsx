@@ -1,18 +1,15 @@
 import type React from "react"
+import "@/app/fonts.css"
 import "@/app/globals.css"
-import { Inter, Caveat } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from '@vercel/analytics/react'
+import type { Metadata } from "next"
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from "@/lib/seo"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" })
-
-export const metadata = {
-  metadataBase: new URL("https://www.romanhancel.com"),
-  title: "Roman Hancel | Independent Software Products",
-  description:
-    "Independent software by Roman Hancel, land surveyor and developer: Survey Manager, Elevatr, OpenVerb, FolderCopilot, Topics Archive, Open Music Atlas and more.",
-  generator: 'v0.dev',
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -23,9 +20,6 @@ export const metadata = {
     apple: [
       { url: '/apple-touch-icon.png' }
     ]
-  },
-  openGraph: {
-    images: ['/og-image.jpg']
   }
 }
 
@@ -36,7 +30,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${caveat.variable} font-sans`}>
+      <head>
+        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body className="font-sans">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>

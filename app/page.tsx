@@ -7,72 +7,52 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Github, Linkedin, Twitter, Facebook, Instagram, Mail } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { PublicHeader, PublicFooter } from "@/components/public-page"
+import { ContactForm } from "@/components/contact-form"
+import { JsonLd } from "@/components/json-ld"
+import { absoluteUrl, HOME_TITLE, HOME_DESCRIPTION, pageMetadata, person, website, PERSON_ID, WEBSITE_ID } from "@/lib/seo"
 import { ProductCard } from "@/components/product-card"
 import { completedLaunches, formatLaunchDate, productGroups } from "@/lib/products"
 import UnfinishedPlatforms from "../components/unfinished-platforms"
 
+export const metadata = pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" })
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur">
-        <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2 font-handwriting text-2xl">
-            <span className="text-primary">Roman Hancel</span>
-          </div>
-          <nav className="hidden md:flex gap-6">
-            <Link href="/strategy" className="text-sm font-medium hover:text-primary">
-              Strategy
-            </Link>
-            <Link href="#projects" className="text-sm font-medium hover:text-primary">
-              Products
-            </Link>
-            <Link href="#launches" className="text-sm font-medium hover:text-primary">
-              Launches
-            </Link>
-            <Link href="#donate" className="text-sm font-medium hover:text-primary">
-              Support
-            </Link>
-            <Link href="#contact" className="text-sm font-medium hover:text-primary">
-              Contact
-            </Link>
-            <ThemeToggle />
-          </nav>
-          <div className="md:hidden">
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <JsonLd graph={[
+        person,
+        website,
+        { "@type": "ProfilePage", "@id": absoluteUrl("/#profile"), url: absoluteUrl("/"), name: HOME_TITLE, description: HOME_DESCRIPTION, mainEntity: { "@id": PERSON_ID }, isPartOf: { "@id": WEBSITE_ID } },
+      ]} />
+      <PublicHeader />
+      <main>
 
       {/* Hero Section */}
       <section className="container py-24 md:py-32">
         <div className="flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1 space-y-4 text-center md:text-left">
             <h1 className="text-5xl md:text-7xl font-handwriting tracking-tight">
-              Independent Software, from <span className="text-primary">Surveying to AI</span>
+              Roman Hancel: <span className="text-primary">Software Founder & AI Developer</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-[700px]">
-              I'm Roman Hancel, a land surveyor and self-taught developer. I build software for surveyors, developers,
-              learners, and everyday life.
+              I build independent software across AI infrastructure, geospatial technology, professional workflows,
+              productivity, and creative learning. My surveying background connects these projects to real-world problems.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center md:justify-start">
               <Button asChild size="lg">
-                <Link href="#projects">View My Products</Link>
+                <Link href="/projects">Explore My Products</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="#contact">Get In Touch</Link>
+                <Link href="/about">About Me</Link>
               </Button>
             </div>
           </div>
           <div className="flex-1 flex justify-center md:justify-end">
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary">
-              <Image src="/profile-parchment.png" alt="Roman Hancel" fill className="object-cover object-top" priority />
+              <Image src="/profile-parchment.png" alt="Portrait of Roman Hancel" fill sizes="(max-width: 767px) 256px, 320px" className="object-cover object-top" priority />
             </div>
           </div>
         </div>
@@ -83,8 +63,9 @@ export default function Home() {
         <div className="flex flex-col items-center text-center space-y-4">
           <h2 className="text-4xl md:text-5xl font-handwriting tracking-tight">Products</h2>
           <p className="text-muted-foreground max-w-[700px]">
-            Independent products, each with its own purpose and home, all designed and built by me
+            Independent products, each with its own purpose and home, all designed and built by me.
           </p>
+          <Link href="/projects" className="text-sm font-medium text-primary hover:underline">Browse the full project directory and case studies</Link>
         </div>
 
         {productGroups.map((group) => (
@@ -129,6 +110,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <div className="text-center"><Link href="/launches" className="text-sm font-medium text-primary hover:underline">Explore launch history</Link></div>
         </div>
       </section>
 
@@ -147,7 +129,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 max-w-4xl mx-auto">
           <Card className="card-highlight">
             <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">Built From the Ground Up</CardTitle>
+              <h3 className="font-handwriting text-2xl font-semibold">Built From the Ground Up</h3>
               <CardDescription>By Roman Hancel</CardDescription>
             </CardHeader>
             <CardContent>
@@ -156,6 +138,7 @@ export default function Home() {
                 alt="Built From the Ground Up"
                 width={350}
                 height={200}
+                sizes="(max-width: 767px) 100vw, 50vw"
                 className="rounded-md mb-4 object-cover w-full"
               />
               <p className="text-sm text-muted-foreground">
@@ -173,7 +156,7 @@ export default function Home() {
 
           <Card className="card-highlight">
             <CardHeader>
-              <CardTitle className="font-handwriting text-2xl">The Smear Campaign</CardTitle>
+              <h3 className="font-handwriting text-2xl font-semibold">The Smear Campaign</h3>
               <CardDescription>Debut Album by Roman Hancel</CardDescription>
             </CardHeader>
             <CardContent>
@@ -182,6 +165,7 @@ export default function Home() {
                 alt="The Smear Campaign"
                 width={350}
                 height={200}
+                sizes="(max-width: 767px) 100vw, 50vw"
                 className="rounded-md mb-4 object-cover w-full"
               />
               <p className="text-sm text-muted-foreground">
@@ -234,22 +218,7 @@ export default function Home() {
         </div>
 
         <div className="max-w-[600px] mx-auto mt-8">
-          <form className="space-y-4" action="https://formspree.io/f/mgvkoadq" method="POST">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Input name="name" placeholder="Your Name" required />
-              </div>
-              <div className="space-y-2">
-                <Input name="email" type="email" placeholder="Your Email" required />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Textarea name="message" placeholder="Your Message" className="min-h-[150px]" required />
-            </div>
-            <Button type="submit" className="w-full">
-              Send Message
-            </Button>
-          </form>
+          <ContactForm />
         </div>
       </section>
 
@@ -307,7 +276,7 @@ export default function Home() {
             <span className="sr-only">Instagram</span>
           </Link>
           <Link
-            href="http://www.youtube.com/@GeoDevSpace"
+            href="https://www.youtube.com/@GeoDevSpace"
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-primary"
@@ -334,21 +303,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t">
-        <div className="container py-8 md:py-12 flex flex-col md:flex-row items-center justify-between">
-          <div className="text-center md:text-left mb-4 md:mb-0">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Roman Hancel. All rights reserved.
-            </p>
-          </div>
-          <div className="text-center md:text-right">
-            <p className="text-sm text-muted-foreground">
-              <span className="font-handwriting text-lg">Built with ❤️ for the future of surveying</span>
-            </p>
-          </div>
-        </div>
-      </footer>
+      </main>
+      <PublicFooter />
     </div>
   )
 }
