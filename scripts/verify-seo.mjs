@@ -61,6 +61,20 @@ for (const path of expected) {
   assert.equal(tags(html, "h1").length, 1, `${path}: exactly one H1`)
   const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap((match) => JSON.parse(match[1])["@graph"] || [])
   assert.ok(schemas.length, `${path}: parseable JSON-LD graph`)
+  if (path !== "/") {
+    const breadcrumbs = schemas.find((item) => item["@type"] === "BreadcrumbList")
+    assert.ok(breadcrumbs?.name && breadcrumbs?.["@id"], `${path}: named breadcrumb list`)
+    assert.equal(breadcrumbs["@id"], canonical + path + "#breadcrumbs")
+    assert.ok(breadcrumbs.itemListElement.length >= 2, `${path}: breadcrumb list length`)
+    for (const [index, item] of breadcrumbs.itemListElement.entries()) {
+      assert.equal(item["@type"], "ListItem", `${path}: valid breadcrumb type`)
+      assert.equal(item.position, index + 1, `${path}: consecutive breadcrumb positions`)
+      assert.ok(item.name?.trim(), `${path}: nonempty breadcrumb name`)
+      assert.ok(expected.map((route) => canonical + route).includes(item.item), `${path}: canonical public breadcrumb target`)
+    }
+    assert.equal(breadcrumbs.itemListElement[0].item, canonical + "/", `${path}: starts with homepage`)
+    assert.equal(breadcrumbs.itemListElement.at(-1).item, canonical + path, `${path}: final breadcrumb is the current page`)
+  }
   if (path.startsWith("/projects/")) {
     const software = schemas.find((item) => item["@type"] === "SoftwareApplication")
     assert.ok(software?.creator?.["@id"] === canonical + "/about#person", `${path}: shared creator identity`)
@@ -76,7 +90,8 @@ for (const [path, html] of htmlByPath) {
     const href = attribute(link, "href")
     if (!href || !(href.startsWith("/") || href.startsWith("#"))) continue
     const target = new URL(href, canonical + path)
-    if (target.origin !== canonical || target.pathname === "/strategy") continue
+    if (target.origin !== canonical) continue
+    assert.ok(!/^\/(strategy|login)(\/|$)/.test(target.pathname), `${path}: public link to private route ${href}`)
     assert.ok(htmlByPath.has(target.pathname), `${path}: unresolved internal link ${href}`)
     if (target.hash) {
       assert.ok(htmlByPath.get(target.pathname).includes(`id="${target.hash.slice(1)}"`), `${path}: unresolved fragment ${href}`)
@@ -86,22 +101,31 @@ for (const [path, html] of htmlByPath) {
 
 const login = await get("/login")
 assert.equal(login.status, 200)
-assert.match(attribute(meta(await login.text(), "robots") || "", "content") || "", /noindex/i)
+const loginRobots = attribute(meta(await login.text(), "robots") || "", "content") || ""
+assert.match(loginRobots, /noindex/i)
+assert.match(loginRobots, /nofollow/i)
 if (staticMode) {
   const routes = JSON.parse(await readFile(".next/routes-manifest.json", "utf8"))
   assert.ok(routes.redirects.some((rule) => rule.statusCode === 308 &&
     rule.destination === canonical + "/:path*" &&
     rule.has?.some((condition) => condition.type === "host" && condition.value === "romanhancel.com")),
   "Permanent canonical host redirect is present in the build manifest")
+  for (const source of ["/strategy/:path*", "/login/:path*"]) {
+    assert.ok(routes.headers.some((rule) => rule.source === source &&
+      rule.headers.some((header) => header.key.toLowerCase() === "x-robots-tag" && /noindex.*nofollow/i.test(header.value))),
+    `${source}: noindex/nofollow header is present in the build manifest`)
+  }
   const prerender = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"))
   assert.equal(prerender.dynamicRoutes["/projects/[slug]"].fallback, false, "Unknown project slugs are not generated")
   console.log(`Static SEO checks passed for ${expected.length} public pages, login noindex, and canonical redirect configuration. Run HTTP mode to check runtime headers and status codes.`)
 } else {
   assert.match(login.headers.get("x-robots-tag") || "", /noindex/i)
+  assert.match(login.headers.get("x-robots-tag") || "", /nofollow/i)
   const strategy = await get("/strategy")
   assert.ok([302, 307, 308].includes(strategy.status), "Unauthenticated strategy redirects")
   assert.match(strategy.headers.get("location") || "", /\/login/)
   assert.match(strategy.headers.get("x-robots-tag") || "", /noindex/i)
+  assert.match(strategy.headers.get("x-robots-tag") || "", /nofollow/i)
   assert.equal((await get("/projects/not-a-real-project")).status, 404)
   // A local server can simulate the apex host with the Host header. For a
   // deployed site, request the actual apex domain separately.

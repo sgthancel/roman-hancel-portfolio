@@ -162,3 +162,52 @@ experience, technical challenges and architecture. Useful subjects include
 the origin of OpenVerb, the surveying-to-software connection, and experience
 tracking for licensure. Keep these original to the founder portfolio; link
 to official product sites for product marketing, pricing and documentation.
+
+## Post-deployment audit follow-up — December 26, 2026
+
+Sam's follow-up confirmed 16 discoverable public URLs and five indexed URLs
+(/, /about, /projects, /launches, /projects/openverb). The other 11 are not
+yet indexed; /projects/openblog was reported as unknown to Google. These are
+Search Console observations supplied by Sam, not independently queried
+metrics. The seven-day report showed 5 homepage clicks and 31 impressions;
+it is not directly comparable with the original three-month baseline.
+
+Implemented locally after the audit:
+
+- Removed the strategy link from the shared public footer. Direct
+  navigation to the existing portal remains available.
+- Added `X-Robots-Tag: noindex, nofollow` rules in Next.js configuration
+  for strategy and login routes, complementing existing middleware
+  headers and private page metadata. Keep both routes out of the sitemap
+  and allow crawlers to read their noindex responses.
+- Named the BreadcrumbList and assigned a canonical fragment ID. Existing
+  ListItem names were already present; tests now verify named items,
+  positions, valid public destinations, and final-page URLs.
+- Extended the smoke test to reject public links to private routes and
+  verify both private-route header rules in the build manifest.
+
+The production build, TypeScript check, and all 16 static SEO tests passed
+after these changes. A browser check of the previous live deployment
+confirmed /strategy redirects to /login and the login document has
+`noindex, nofollow` metadata. The new deployment's HTTP headers have not
+been verified yet; a fresh crawl is required before Search Console reflects
+the change. Authentication semantics were not rewritten as part of this SEO
+fix. A dedicated security review is recommended.
+
+GeoGazette's existing `https://geo-studio.vercel.app/` destination showed
+the title "GeoGazette — GeoStories for any subject, anywhere" in a live
+browser check, although its content was still loading. Keep the catalog URL
+until a canonical branded replacement is confirmed; verify content
+crawlability in the GeoGazette repository. PrepAI's crawlability also needs
+inspection in its own repository.
+
+After deployment, request inspection/indexing of /projects/openblog and
+prioritize other not-indexed project routes subject to Search Console
+quotas. Use URL Inspection's live test to confirm strategy exclusion; if
+urgent, temporary removal is optional, but not a permanent fix. Monitor
+coverage rather than repeatedly submitting URLs.
+
+See `docs/seo-product-founder-links.md` for product repository briefs.
+Original articles remain a later editorial task, not invented founder
+history. Case studies already have project-specific OG images from their
+catalog entries.

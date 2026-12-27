@@ -70,8 +70,11 @@ export const website = {
 }
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  const current = items[items.length - 1]
   return {
     "@type": "BreadcrumbList",
+    "@id": absoluteUrl(`${current.path}#breadcrumbs`),
+    name: `Breadcrumbs for ${current.name}`,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,

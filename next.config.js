@@ -3,6 +3,13 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  async headers() {
+    const privateHeaders = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+    return [
+      { source: "/strategy/:path*", headers: privateHeaders },
+      { source: "/login/:path*", headers: privateHeaders },
+    ]
+  },
   async redirects() {
     return [
       {

@@ -36,7 +36,6 @@ export function PublicFooter() {
           <Link href="/projects" className="hover:underline">Projects</Link>
           <Link href="/launches" className="hover:underline">Launch history</Link>
           <Link href="/contact" className="hover:underline">Contact</Link>
-          <Link href="/strategy" className="text-muted-foreground hover:underline">Private strategy portal</Link>
         </nav>
       </div>
     </footer>
